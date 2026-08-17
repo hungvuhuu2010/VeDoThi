@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bất phương trình bậc nhất hai ẩn</title>
+    <link rel="stylesheet" href="style.css">
+<script defer src="https://unpkg.com/mathlive"></script>
+<script defer src="expression-parser.js"></script>
+<script defer src="expression-editor.js"></script>
+<script defer src="graph.js"></script>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- ================================
+         PANEL TRÁI
+    ================================= -->
+
+    <aside class="panel">
+
+        <div id="expressionList"></div>
+
+        <div class="add-item" id="addExpression">
+            <span class="plus">＋</span>
+            <span>Thêm Hàm số - PT - BPT </span>
+        </div>
+
+        <div class="add-item" id="addTable">
+            <span class="plus">＋</span>
+            <span>Thêm bảng giá trị</span>
+        </div>
+
+        <div id="tableList"></div>
+
+    </aside>
+
+
+    <!-- ================================
+         ĐỒ THỊ
+    ================================= -->
+
+    <main class="graph-area">
+
+        <svg id="graph"
+             xmlns="http://www.w3.org/2000/svg">
+
+            <defs>
+                <clipPath id="graphClip">
+                    <rect id="clipRect"
+                          x="0"
+                          y="0">
+                    </rect>
+                </clipPath>
+            </defs>
+
+            <!-- Miền nghiệm -->
+            <g id="regions"
+               clip-path="url(#graphClip)">
+            </g>
+
+            <!-- Lưới -->
+            <g id="grid"
+               clip-path="url(#graphClip)">
+            </g>
+
+	    <!-- Đồ thị hàm số -->
+	    <g id="functions" clip-path="url(#graphClip)">
+	    </g>
+            
+	    <!-- Trục -->
+            <g id="axes">
+            </g>
+
+            <!-- Đường bất phương trình -->
+            <g id="lines"
+               clip-path="url(#graphClip)">
+            </g>
+
+            <!-- Điểm từ click đúp -->
+            <g id="points">
+            </g>
+
+            <!-- Điểm từ bảng -->
+            <g id="tablePoints"
+               clip-path="url(#graphClip)">
+            </g>
+
+        </svg>
+
+
+        <!-- Công cụ đồ thị -->
+
+        <div class="graph-tools">
+
+            <button id="zoomIn"
+                    title="Phóng to">
+                ＋
+            </button>
+
+            <button id="zoomOut"
+                    title="Thu nhỏ">
+                −
+            </button>
+
+            <button id="resetView"
+                    title="Đặt lại">
+                ⌂
+            </button>
+
+            <button id="settingsButton"
+                    title="Hệ tọa độ">
+                ☰
+            </button>
+
+        </div>
+
+
+        <!-- Cài đặt hệ tọa độ -->
+
+        <div class="settings"
+             id="settings">
+
+            <div class="settings-title">
+                Hệ tọa độ
+            </div>
+
+            <label>
+                <span>x min</span>
+                <input id="xmin"
+                       type="number"
+                       value="-5">
+            </label>
+
+            <label>
+                <span>x max</span>
+                <input id="xmax"
+                       type="number"
+                       value="7">
+            </label>
+
+            <label>
+                <span>y min</span>
+                <input id="ymin"
+                       type="number"
+                       value="-2">
+            </label>
+
+            <label>
+                <span>y max</span>
+                <input id="ymax"
+                       type="number"
+                       value="7">
+            </label>
+
+            <label>
+                <span>Bước</span>
+                <input id="step"
+                       type="number"
+                       value="1"
+                       min="0.1">
+            </label>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>
